@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1">
+      <stop offset="0" stop-color="#11353f" />
+      <stop offset="1" stop-color="#2b6b77" />
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g1)" />
+  <text x="8%" y="50%" fill="#fff" font-size="48" font-family="DM Serif Display, serif">¡Factura en línea de forma rápida y sencilla!</text>
+</svg>

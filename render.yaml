@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: papeleria-django-api
+    env: python
+    rootDir: django_backend
+    buildCommand: pip install -r requirements.txt && python manage.py migrate --run-syncdb && python manage.py collectstatic --noinput && python manage.py seed_demo
+    startCommand: gunicorn papeleria_django.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.2
+
+staticSites:
+  - name: papeleria-frontend
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist

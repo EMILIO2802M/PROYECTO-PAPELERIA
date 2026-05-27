@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+}
+
+model Categoria {
+  id           String     @id @default(cuid())
+  ruta         String     @unique
+  nombre       String
+  colorAcento  String
+  productos    Producto[] @relation("CategoriaProductos")
+  creadoEn     DateTime   @default(now())
+  actualizadoEn DateTime  @updatedAt
+
+  @@map("Categoria")
+}
+
+model Producto {
+  id                 String      @id @default(cuid())
+  codigoSku          String      @unique
+  nombre             String
+  marca              String
+  tipoArticulo       String?
+  etiquetaTamano     String?
+  etiquetaColor      String?
+  unidadesPorPaquete Int?
+  paquetesPorCaja    Int?
+  cajasStock         Int         @default(0)
+  paquetesStock      Int         @default(0)
+  stockMinimo        Int         @default(5)
+  stockMaximo        Int         @default(100)
+  precio             Decimal
+  categoriaId        String
+  categoria          Categoria   @relation("CategoriaProductos", fields: [categoriaId], references: [id], onDelete: Cascade)
+  itemsPedido        ItemPedido[]
+  creadoEn           DateTime    @default(now())
+  actualizadoEn      DateTime    @updatedAt
+
+  @@map("Producto")
+  @@index([nombre])
+  @@index([marca])
+  @@index([categoriaId])
+}
+
+model Usuario {
+  id            String  @id
+  nombre        String
+  correo        String  @unique
+  rol           String  @default("customer")
+  hashContrasena String
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  @@map("Usuario")
+  @@index([rol])
+  @@index([correo])
+}
+
+model Pedido {
+  id            String       @id @default(cuid())
+  numeroPedido  String       @unique
+  nombreCliente String
+  correoCliente String
+  telefonoCliente String?
+  items         ItemPedido[]
+  subtotal      Decimal
+  impuesto      Decimal
+  total         Decimal
+  estado        String       @default("pending")
+  notas         String?
+  creadoEn      DateTime     @default(now())
+  actualizadoEn DateTime     @updatedAt
+
+  @@map("Pedido")
+  @@index([correoCliente])
+  @@index([estado])
+  @@index([creadoEn])
+}
+
+model ItemPedido {
+  id          String   @id @default(cuid())
+  pedidoId    String
+  pedido      Pedido   @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  productoId  String
+  producto    Producto @relation(fields: [productoId], references: [id], onDelete: Cascade)
+  cantidad    Int
+  precioUnitario Decimal
+  subtotal    Decimal
+  creadoEn    DateTime @default(now())
+
+  @@map("ItemPedido")
+  @@index([pedidoId])
+  @@index([productoId])
+}
